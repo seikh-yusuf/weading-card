@@ -1,0 +1,1018 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80') center/cover fixed;
+    background-color: linear-gradient(135deg, #f5e6d3 0%, #e8d4c4 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.nav-top {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 10px 22px;
+    background: rgba(26, 71, 42, 0.85);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    border: 2px solid #1a472a;
+    box-shadow: 0 5px 15px rgba(26, 71, 42, 0.2);
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+.back-btn:hover::before {
+    left: 100%;
+}
+
+.back-btn:hover {
+    background: rgba(45, 122, 74, 1);
+    transform: translateX(-3px);
+    box-shadow: 0 8px 20px rgba(26, 71, 42, 0.4);
+    border-color: #ffd700;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.invitation-container {
+    position: relative;
+    z-index: 2;
+}
+
+.invitation-container {
+    width: 100%;
+    max-width: 600px;
+    perspective: 1600px;
+}
+
+.invitation-card {
+    background: linear-gradient(135deg, #fffaf0 0%, #fff8f3 50%, #fffaf0 100%);
+    border: 4px solid #1a472a;
+    border-radius: 15px;
+    padding: 60px 40px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3),
+                0 0 50px rgba(45, 122, 74, 0.15),
+                inset 0 0 30px rgba(255, 255, 255, 0.4);
+    text-align: center;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: flipIn3D 1.2s cubic-bezier(0.23, 1, 0.32, 1) 1.5s both; /* Delay added for door */
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.invitation-card:hover {
+    transform: rotateX(2deg) rotateY(3deg) translateZ(15px);
+    box-shadow: -12px 25px 55px rgba(0, 0, 0, 0.4),
+                10px 10px 50px rgba(45, 122, 74, 0.2),
+                inset 0 0 35px rgba(255, 255, 255, 0.6);
+}
+
+.invitation-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(212, 175, 55, 0.03) 2px, rgba(212, 175, 55, 0.03) 4px);
+    pointer-events: none;
+    border-radius: 11px;
+    transform: translateZ(-2px);
+}
+
+.invitation-card::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    border: 2px dashed rgba(45, 122, 74, 0.2);
+    border-radius: 12px;
+    pointer-events: none;
+    transform: translateZ(5px);
+}
+
+.islamic-greeting {
+    font-size: 18px;
+    color: #1a472a;
+    margin-bottom: 15px;
+    line-height: 1.8;
+    transform: translateZ(20px);
+}
+
+.islamic-greeting p:first-child {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #2d7a4a;
+}
+
+.decoration {
+    font-size: 30px;
+    color: #2d7a4a;
+    margin-bottom: 30px;
+    letter-spacing: 12px;
+    animation: float 3s ease-in-out infinite;
+    text-shadow: 0 0 12px rgba(45, 122, 74, 0.4);
+    filter: drop-shadow(0 0 4px #ffd700);
+    transform: translateZ(30px);
+}
+
+.header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #1a472a;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    animation: slideInEvent 0.6s ease-out 0.2s both;
+    transform: translateZ(25px);
+}
+
+.header p {
+    font-size: 14px;
+    color: #2d7a4a;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+.names h2 {
+    font-size: 44px;
+    color: #1a472a;
+    font-weight: 600;
+    margin: 20px 0;
+    letter-spacing: 2px;
+    animation: scaleIn 0.8s ease-out 0.3s both;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #1a472a 0%, #2d7a4a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transform: translateZ(45px);
+}
+
+.names h2::before {
+    content: '❦ ';
+    -webkit-text-fill-color: #d4af37;
+    color: #d4af37;
+    font-size: 0.6em;
+    vertical-align: middle;
+}
+
+.names h2::after {
+    content: ' ❦';
+    -webkit-text-fill-color: #d4af37;
+    color: #d4af37;
+    font-size: 0.6em;
+    vertical-align: middle;
+}
+
+.names p {
+    font-size: 18px;
+    color: #2d7a4a;
+    font-weight: 600;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.main-content {
+    margin: 40px 0;
+    transform: translateZ(20px);
+}
+
+.main-content p {
+    font-size: 14px;
+    color: #6b5b4d;
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.main-content h3 {
+    font-size: 26px;
+    color: #1a472a;
+    font-weight: 600;
+    margin: 18px 0 8px 0;
+    letter-spacing: 1px;
+}
+
+.main-content h3::before {
+    content: '✧ ';
+    color: #d4af37;
+    font-size: 0.8em;
+    display: inline-block;
+}
+
+.main-content h3::after {
+    content: ' ✧';
+    color: #d4af37;
+    font-size: 0.8em;
+    display: inline-block;
+}
+
+.main-content p.parent {
+    font-size: 13px;
+    color: #8b7765;
+    font-style: italic;
+    margin: 8px 0 25px 0;
+}
+
+.quranic-verse {
+    margin: 40px 0;
+    padding: 25px;
+    background: linear-gradient(135deg, rgba(45, 122, 74, 0.08) 0%, rgba(45, 122, 74, 0.04) 100%);
+    border-left: 5px solid #2d7a4a;
+    border-radius: 8px;
+    animation: slideInEvent 0.6s ease-out 0.4s both;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(45, 122, 74, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.3);
+    transform: translateZ(35px);
+}
+
+.quranic-verse:hover {
+    background: linear-gradient(135deg, rgba(45, 122, 74, 0.12) 0%, rgba(45, 122, 74, 0.06) 100%);
+    border-left-color: #ffd700;
+    transform: translateZ(45px) translateX(8px) scale(1.02);
+    box-shadow: -8px 15px 30px rgba(45, 122, 74, 0.25), inset 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.quranic-verse p:first-child {
+    font-size: 14px;
+    color: #6b5b4d;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.quranic-verse p:last-child {
+    font-size: 12px;
+    color: #2d7a4a;
+    font-weight: 600;
+}
+
+.events {
+    display: flex;
+    gap: 20px;
+    margin: 40px 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    transform: translateZ(30px);
+}
+
+.event {
+    flex: 1;
+    min-width: 200px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f0f8f5 0%, #e8f4f0 100%);
+    border: 2px solid #2d7a4a;
+    border-radius: 10px;
+    animation: slideInEvent 0.6s ease-out 0.5s both;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 8px 20px rgba(45, 122, 74, 0.15);
+    transform-style: preserve-3d;
+}
+
+.event:hover {
+    transform: translateY(-10px) translateZ(40px);
+    box-shadow: 0 20px 40px rgba(45, 122, 74, 0.3);
+    border-color: #ffd700;
+    background: linear-gradient(135deg, #e8f4f0 0%, #dff0ed 100%);
+}
+
+.event h4 {
+    font-size: 14px;
+    color: #1a472a;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.event p {
+    font-size: 13px;
+    color: #6b5b4d;
+    margin: 5px 0;
+}
+
+.event p strong {
+    color: #1a472a;
+    font-weight: 600;
+}
+
+.date-time {
+    display: none;
+}
+
+.location {
+    margin: 40px 0;
+    padding: 25px;
+    background: linear-gradient(135deg, rgba(45, 122, 74, 0.05) 0%, rgba(45, 122, 74, 0.02) 100%);
+    border-radius: 10px;
+    border-top: 3px solid #2d7a4a;
+    border-bottom: 3px solid #2d7a4a;
+    box-shadow: 0 8px 20px rgba(45, 122, 74, 0.12);
+    transition: all 0.3s ease;
+    transform: translateZ(35px);
+}
+
+.location:hover {
+    box-shadow: 0 15px 35px rgba(45, 122, 74, 0.2);
+    transform: translateZ(45px) translateY(-5px);
+}
+
+.location h4 {
+    font-size: 14px;
+    color: #1a472a;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.location p {
+    font-size: 13px;
+    color: #6b5b4d;
+    line-height: 1.8;
+}
+
+.location strong {
+    color: #1a472a;
+    font-weight: 600;
+}
+
+.rsvp {
+    margin: 40px 0;
+    background: linear-gradient(135deg, #1a472a 0%, #2d7a4a 100%);
+    padding: 25px;
+    border-radius: 10px;
+    animation: slideInEvent 0.6s ease-out 0.6s both;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 15px 35px rgba(26, 71, 42, 0.3);
+    transform: translateZ(40px);
+}
+
+.rsvp:hover {
+    transform: scale(1.05) translateZ(55px);
+    box-shadow: 0 25px 55px rgba(26, 71, 42, 0.5);
+    border: 2px solid #ffd700;
+}
+
+.rsvp p {
+    font-size: 13px;
+    color: #ffffff;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.rsvp p:first-child {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.rsvp strong {
+    color: #ffd700;
+    font-weight: 600;
+}
+
+.islamic-closing {
+    margin: 30px 0 20px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(26, 71, 42, 0.05) 0%, rgba(45, 122, 74, 0.02) 100%);
+    border-radius: 10px;
+    border-top: 2px dashed #2d7a4a;
+    border-bottom: 2px dashed #2d7a4a;
+    transition: all 0.3s ease;
+    transform: translateZ(20px);
+}
+
+.islamic-closing:hover {
+    background: linear-gradient(135deg, rgba(26, 71, 42, 0.08) 0%, rgba(45, 122, 74, 0.04) 100%);
+    border-color: #ffd700;
+    transform: translateZ(30px) scale(1.02);
+}
+
+.islamic-closing p {
+    font-size: 14px;
+    color: #1a472a;
+    line-height: 1.8;
+    margin: 8px 0;
+}
+
+.islamic-closing p:last-child {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2d7a4a;
+}
+
+.decoration-bottom {
+    font-size: 30px;
+    color: #2d7a4a;
+    margin-top: 30px;
+    letter-spacing: 12px;
+    animation: float 3s ease-in-out infinite 0.5s;
+    text-shadow: 0 0 12px rgba(45, 122, 74, 0.4);
+    filter: drop-shadow(0 0 4px #ffd700);
+    transform: translateZ(25px);
+}
+
+/* =========================================
+   DOOR ANIMATION OVERLAY
+========================================= */
+.door-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    display: flex;
+    animation: hideDoorContainer 3s forwards;
+}
+
+.door {
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a472a 0%, #296940 100%);
+    position: relative;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+}
+
+.door-left {
+    border-right: 3px solid #ffd700;
+    transform-origin: left;
+    animation: openDoorLeft 2s cubic-bezier(0.64, 0.04, 0.26, 1) 0.5s forwards;
+}
+
+.door-right {
+    border-left: 3px solid #ffd700;
+    transform-origin: right;
+    animation: openDoorRight 2s cubic-bezier(0.64, 0.04, 0.26, 1) 0.5s forwards;
+}
+
+/* Door Handles */
+.door::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 15px;
+    height: 50px;
+    background: linear-gradient(to bottom, #ffd700, #d4af37);
+    border-radius: 5px;
+    transform: translateY(-50%);
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+.door-left::after { right: 15px; }
+.door-right::after { left: 15px; }
+
+@keyframes openDoorLeft {
+    0% { transform: perspective(1200px) rotateY(0deg); }
+    100% { transform: perspective(1200px) rotateY(-110deg); opacity: 0; visibility: hidden; }
+}
+
+@keyframes openDoorRight {
+    0% { transform: perspective(1200px) rotateY(0deg); }
+    100% { transform: perspective(1200px) rotateY(110deg); opacity: 0; visibility: hidden; }
+}
+
+@keyframes hideDoorContainer {
+    0%, 99% { z-index: 9999; }
+    100% { z-index: -1; display: none; visibility: hidden; }
+}
+
+/* =========================================
+   FLOWER RAIN ANIMATION
+========================================= */
+.flower-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allows clicking through flowers */
+    z-index: 9998;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    top: -10%;
+    width: 18px;
+    height: 18px;
+    background: #ffb6c1;
+    border-radius: 15px 0 15px 0; /* Petal shape */
+    opacity: 0.8;
+    box-shadow: 0 0 10px rgba(255, 182, 193, 0.4);
+    animation: fall linear infinite, sway ease-in-out infinite alternate;
+}
+
+/* Randomize petals (Sizes, Colors, Falling speed) */
+.petal:nth-child(1) { left: 10%; animation-duration: 6s, 3s; animation-delay: 1s, 0s; }
+.petal:nth-child(2) { left: 20%; animation-duration: 8s, 4s; animation-delay: 2s, 1s; background: #ffc0cb; width: 14px; height: 14px; }
+.petal:nth-child(3) { left: 35%; animation-duration: 7s, 3.5s; animation-delay: 0.5s, 0.5s; }
+.petal:nth-child(4) { left: 50%; animation-duration: 9s, 4.5s; animation-delay: 2.5s, 1.5s; background: #ff69b4; width: 20px; height: 20px; }
+.petal:nth-child(5) { left: 65%; animation-duration: 6.5s, 3s; animation-delay: 1.5s, 2s; }
+.petal:nth-child(6) { left: 80%; animation-duration: 8.5s, 4s; animation-delay: 3s, 0s; background: #ffc0cb; }
+.petal:nth-child(7) { left: 90%; animation-duration: 7.5s, 3.5s; animation-delay: 0.2s, 1s; }
+.petal:nth-child(8) { left: 45%; animation-duration: 10s, 5s; animation-delay: 1s, 0.5s; }
+.petal:nth-child(9) { left: 75%; animation-duration: 6s, 3s; animation-delay: 0s, 2s; background: #ff69b4; width: 15px; height: 15px; }
+.petal:nth-child(10) { left: 25%; animation-duration: 8s, 4.5s; animation-delay: 3.5s, 1s; }
+
+@keyframes fall {
+    0% { top: -10%; transform: rotate(0deg); }
+    100% { top: 110%; transform: rotate(720deg); }
+}
+
+@keyframes sway {
+    0% { margin-left: -30px; }
+    100% { margin-left: 30px; }
+}
+
+/* Keyframe Animations */
+@keyframes flipIn3D {
+    from {
+        opacity: 0;
+        transform: perspective(1500px) rotateY(-15deg) rotateX(10deg) translateY(40px) translateZ(-150px);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(1500px) rotateY(0) rotateX(0) translateY(0) translateZ(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInEvent {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-top {
+        top: 15px;
+        left: 15px;
+    }
+
+    .back-btn {
+        padding: 8px 18px;
+        font-size: 12px;
+    }
+
+    .invitation-container {
+        max-width: 100%;
+        padding: 10px;
+    }
+
+    .invitation-card {
+        padding: 40px 20px;
+        border-radius: 12px;
+    }
+
+    .islamic-greeting p:first-child {
+        font-size: 16px;
+    }
+
+    .decoration {
+        font-size: 24px;
+        letter-spacing: 10px;
+        margin-bottom: 20px;
+    }
+
+    .header h1 {
+        font-size: 18px;
+        letter-spacing: 1px;
+    }
+
+    .header p {
+        font-size: 12px;
+    }
+
+    .names h2 {
+        font-size: 32px;
+        letter-spacing: 1px;
+        margin: 15px 0;
+    }
+
+    .names p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .main-content {
+        margin: 30px 0;
+    }
+
+    .main-content p {
+        font-size: 12px;
+        margin: 10px 0;
+    }
+
+    .main-content h3 {
+        font-size: 20px;
+        margin: 14px 0 6px 0;
+    }
+
+    .main-content p.parent {
+        font-size: 11px;
+        margin: 6px 0 15px 0;
+    }
+
+    .quranic-verse {
+        margin: 30px 0;
+        padding: 15px;
+    }
+
+    .quranic-verse p:first-child {
+        font-size: 12px;
+    }
+
+    .events {
+        gap: 15px;
+        margin: 30px 0;
+    }
+
+    .event {
+        min-width: 100%;
+        padding: 15px;
+    }
+
+    .event h4 {
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+
+    .event p {
+        font-size: 11px;
+        margin: 4px 0;
+    }
+
+    .location {
+        margin: 30px 0;
+        padding: 15px;
+    }
+
+    .location h4 {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .location p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .rsvp {
+        margin: 30px 0;
+        padding: 15px;
+    }
+
+    .rsvp p {
+        font-size: 11px;
+    }
+
+    .rsvp p:first-child {
+        font-size: 13px;
+    }
+
+    .islamic-closing {
+        margin: 25px 0 15px 0;
+        padding: 15px;
+    }
+
+    .islamic-closing p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .islamic-closing p:last-child {
+        font-size: 14px;
+    }
+
+    .decoration-bottom {
+        font-size: 24px;
+        letter-spacing: 10px;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .nav-top {
+        top: 10px;
+        left: 10px;
+    }
+
+    .back-btn {
+        padding: 8px 15px;
+        font-size: 11px;
+        border-radius: 20px;
+    }
+
+    .invitation-container {
+        padding: 5px;
+    }
+
+    .invitation-card {
+        padding: 30px 15px;
+        border-width: 3px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .invitation-card::after {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        border-width: 1px;
+    }
+
+    .islamic-greeting {
+        margin-bottom: 10px;
+    }
+
+    .islamic-greeting p:first-child {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .islamic-greeting p:last-child {
+        font-size: 11px;
+    }
+
+    .decoration {
+        font-size: 20px;
+        letter-spacing: 8px;
+        margin-bottom: 15px;
+    }
+
+    .header h1 {
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+
+    .header p {
+        font-size: 11px;
+        margin-bottom: 10px;
+    }
+
+    .names h2 {
+        font-size: 24px;
+        letter-spacing: 0.5px;
+        margin: 12px 0;
+    }
+
+    .names p {
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    .main-content {
+        margin: 20px 0;
+    }
+
+    .main-content p {
+        font-size: 11px;
+        margin: 8px 0;
+        line-height: 1.5;
+    }
+
+    .main-content h3 {
+        font-size: 16px;
+        margin: 10px 0 4px 0;
+    }
+
+    .main-content p.parent {
+        font-size: 10px;
+        margin: 4px 0 12px 0;
+    }
+
+    .quranic-verse {
+        margin: 20px 0;
+        padding: 12px;
+        border-left-width: 3px;
+        border-radius: 6px;
+    }
+
+    .quranic-verse p:first-child {
+        font-size: 10px;
+        line-height: 1.6;
+        margin-bottom: 8px;
+    }
+
+    .quranic-verse p:last-child {
+        font-size: 10px;
+    }
+
+    .events {
+        gap: 12px;
+        margin: 20px 0;
+        flex-direction: column;
+    }
+
+    .event {
+        min-width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .event h4 {
+        font-size: 11px;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+    }
+
+    .event p {
+        font-size: 10px;
+        margin: 3px 0;
+    }
+
+    .location {
+        margin: 20px 0;
+        padding: 12px;
+        border-top-width: 2px;
+        border-bottom-width: 2px;
+        border-radius: 8px;
+    }
+
+    .location h4 {
+        font-size: 11px;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+
+    .location p {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .location strong {
+        font-weight: 600;
+    }
+
+    .rsvp {
+        margin: 20px 0;
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .rsvp p {
+        font-size: 10px;
+        margin: 8px 0;
+        line-height: 1.5;
+    }
+
+    .rsvp p:first-child {
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .rsvp strong {
+        color: #ffd700;
+    }
+
+/* =========================================
+   ACTION LINKS (MAPS & WHATSAPP)
+========================================= */
+.action-link {
+    display: inline-block;
+    margin-top: 10px;
+    margin-right: 8px;
+    margin-bottom: 5px;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.location .action-link {
+    border: 1px solid #1a472a;
+    color: #1a472a;
+}
+.location .action-link:hover {
+    background: #1a472a;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.rsvp .action-link {
+    border: 1px solid #ffd700;
+    color: #ffd700;
+}
+.rsvp .action-link:hover {
+    background: #ffd700;
+    color: #1a472a;
+    transform: translateY(-2px);
+}
+
+    .islamic-closing {
+        margin: 20px 0 15px 0;
+        padding: 12px;
+        border-top-width: 1px;
+        border-bottom-width: 1px;
+        border-radius: 6px;
+    }
+
+    .islamic-closing p {
+        font-size: 11px;
+        line-height: 1.6;
+        margin: 5px 0;
+    }
+
+    .islamic-closing p:last-child {
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 8px;
+    }
+
+    .decoration-bottom {
+        font-size: 20px;
+        letter-spacing: 8px;
+        margin-top: 15px;
+    }
+
+    /* Disable hover effects on mobile */
+    .event:hover,
+    .quranic-verse:hover,
+    .location:hover,
+    .rsvp:hover,
+    .islamic-closing:hover {
+        transform: none;
+        box-shadow: initial;
+    }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Wedding Celebration</title>
+    <link rel="stylesheet" href="welcome-style.css">
+    <style>
+        * {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+        }
+        input, textarea, select {
+            -webkit-user-select: text;
+        }
+    </style>
+</head>
+<body>
+    <div class="cover-container">
+        <div class="cover-card">
+            <!-- Decorative elements -->
+            <div class="stars">
+                <span>✦</span>
+                <span>✦</span>
+                <span>✦</span>
+            </div>
+
+            <!-- Islamic Greeting -->
+            <div class="cover-islamic">
+                <p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            </div>
+
+            <!-- Main Message -->
+            <div class="cover-message">
+                <h1>Joyfully Request Your Presence</h1>
+                <p>for a blessed occasion of marriage</p>
+            </div>
+
+            <!-- Couple Names Big -->
+            <div class="cover-names">
+                <p class="groom">Mohd Faiyaz Alam</p>
+                <div class="heart">❤</div>
+                <p class="bride">Shahina Praveen</p>
+            </div>
+
+            <!-- Date Preview -->
+            <div class="cover-date">
+                <p>11th, 12th & 13th June 2024</p>
+            </div>
+
+            <!-- Decorative bottom -->
+            <div class="stars-bottom">
+                <span>✦</span>
+                <span>✦</span>
+                <span>✦</span>
+            </div>
+
+            <!-- Sender Name Section -->
+            <div class="sender-section">
+                <p>Invited By:</p>
+                <input type="text" class="sender-input" id="senderName" placeholder="Your Name Here..." autocomplete="off">
+            </div>
+
+            <!-- Button -->
+            <div class="button-container">
+                <a href="invitation.html" class="invite-button" onclick="saveSenderName()">View Invitation</a>
+            </div>
+
+            <!-- Footer Message -->
+            <div class="cover-footer">
+                <p>May Allah bless this union</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Save sender name to local storage
+        function saveSenderName() {
+            const name = document.getElementById('senderName').value;
+            if(name) {
+                localStorage.setItem('weddingSenderName', name);
+            }
+        }
+    </script>
+</body>
+</html>

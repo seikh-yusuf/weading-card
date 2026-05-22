@@ -1,0 +1,554 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80') center/cover fixed;
+    background-color: linear-gradient(135deg, #f5e6d3 0%, #e8d4c4 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cover-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 500px;
+    perspective: 1200px; /* 3D Depth ke liye */
+    animation: fadeInContainer 1s ease-out;
+}
+
+.cover-card {
+    background: linear-gradient(135deg, #fffaf0 0%, #fff8f3 50%, #fffaf0 100%);
+    border: 3px solid #1a472a;
+    border-radius: 20px;
+    padding: 80px 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 
+                0 0 40px rgba(45, 122, 74, 0.2),
+                inset 0 0 30px rgba(255, 255, 255, 0.5);
+    text-align: center;
+    position: relative;
+    /* 3D Properties */
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease;
+    animation: fadeInContainer 1s ease-out, sway3d 8s ease-in-out infinite alternate;
+}
+
+.cover-card:hover {
+    transform: rotateX(4deg) rotateY(-4deg) translateZ(15px);
+    box-shadow: -15px 30px 60px rgba(0, 0, 0, 0.5), 
+                10px 10px 50px rgba(45, 122, 74, 0.3),
+                inset 0 0 40px rgba(255, 255, 255, 0.8);
+}
+
+.cover-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(212, 175, 55, 0.02) 2px, rgba(212, 175, 55, 0.02) 4px);
+    pointer-events: none;
+    border-radius: 18px;
+}
+
+.stars {
+    font-size: 28px;
+    color: #2d7a4a;
+    margin-bottom: 30px;
+    letter-spacing: 15px;
+    animation: float 4s ease-in-out infinite;
+    text-shadow: 0 0 10px rgba(45, 122, 74, 0.3);
+    filter: drop-shadow(0 0 3px #ffd700);
+    transform: translateZ(25px);
+}
+
+.cover-islamic {
+    margin-bottom: 30px;
+    animation: slideInDown 0.8s ease-out 0.2s both;
+    transform: translateZ(30px);
+}
+
+.cover-islamic p {
+    font-size: 18px;
+    color: #1a472a;
+    font-weight: 600;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+
+.cover-message {
+    margin: 40px 0;
+    animation: slideInUp 0.8s ease-out 0.4s both;
+    transform: translateZ(40px);
+}
+
+.cover-message h1 {
+    font-size: 36px;
+    color: #1a472a;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cover-message p {
+    font-size: 16px;
+    color: #2d7a4a;
+    font-style: italic;
+}
+
+.cover-names {
+    margin: 50px 0;
+    animation: scaleInNames 0.8s ease-out 0.6s both;
+    transform: translateZ(50px);
+}
+
+.bride,
+.groom {
+    font-size: 28px;
+    color: #1a472a;
+    font-weight: 700;
+    margin: 15px 0;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #1a472a 0%, #2d7a4a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: scaleInNames 0.8s ease-out 0.6s both;
+}
+
+.bride::before, .groom::before {
+    content: '✧ ';
+    -webkit-text-fill-color: #d4af37;
+    color: #d4af37;
+    display: inline-block;
+    animation: goldGlow 2s ease-in-out infinite alternate;
+}
+
+.bride::after, .groom::after {
+    content: ' ✧';
+    -webkit-text-fill-color: #d4af37;
+    color: #d4af37;
+    display: inline-block;
+    animation: goldGlow 2s ease-in-out infinite alternate 1s;
+}
+
+.heart {
+    font-size: 40px;
+    color: #d9534f;
+    margin: 20px 0;
+    animation: pulse3d 1.5s ease-in-out infinite 0.8s, glow 2s ease-in-out infinite;
+    text-shadow: 0 0 15px rgba(217, 83, 79, 0.6);
+    filter: drop-shadow(0 0 8px #d9534f);
+    transform: translateZ(60px);
+}
+
+.cover-date {
+    margin: 40px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(45, 122, 74, 0.1) 0%, rgba(45, 122, 74, 0.05) 100%);
+    border-radius: 10px;
+    animation: slideInUp 0.8s ease-out 0.8s both;
+    transform: translateZ(35px);
+}
+
+.cover-date p {
+    font-size: 20px;
+    color: #1a472a;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.stars-bottom {
+    font-size: 24px;
+    color: #2d7a4a;
+    margin: 30px 0;
+    letter-spacing: 15px;
+    animation: float 4s ease-in-out infinite 0.5s;
+    transform: translateZ(25px);
+}
+
+/* =========================================
+   SENDER SECTION (INVITED BY)
+========================================= */
+.sender-section {
+    margin: 20px 0;
+    animation: slideInUp 0.8s ease-out 0.9s both;
+    transform: translateZ(40px);
+}
+
+.sender-section p {
+    font-size: 14px;
+    color: #2d7a4a;
+    margin-bottom: 10px;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.sender-input {
+    width: 80%;
+    max-width: 260px;
+    padding: 12px 20px;
+    border: 2px solid rgba(45, 122, 74, 0.4);
+    border-radius: 30px;
+    font-family: 'Georgia', serif;
+    font-size: 15px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.6);
+    color: #1a472a;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.sender-input:focus {
+    border-color: #d4af37;
+    background: #ffffff;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+    transform: scale(1.05) translateZ(50px);
+}
+
+.button-container {
+    margin: 40px 0 20px 0;
+    animation: slideInUp 0.8s ease-out 1s both;
+    transform: translateZ(45px);
+}
+
+.invite-button {
+    display: inline-block;
+    padding: 15px 45px;
+    background: linear-gradient(135deg, #1a472a 0%, #2d7a4a 100%);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    font-size: 15px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border: 2px solid #1a472a;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(26, 71, 42, 0.3);
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.invite-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 215, 0, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.invite-button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.invite-button:hover {
+    background: linear-gradient(135deg, #2d7a4a 0%, #1a472a 100%);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(26, 71, 42, 0.4);
+    border-color: #ffd700;
+    color: #ffd700;
+}
+
+.cover-footer {
+    margin-top: 20px;
+    animation: fadeIn 0.8s ease-out 1.2s both;
+    transform: translateZ(20px);
+}
+
+.cover-footer p {
+    font-size: 13px;
+    color: #2d7a4a;
+    font-weight: 600;
+}
+
+/* Animations */
+@keyframes fadeInContainer {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleInNames {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        filter: drop-shadow(0 0 8px #d9534f);
+    }
+    50% {
+        filter: drop-shadow(0 0 15px #d9534f) drop-shadow(0 0 20px rgba(217, 83, 79, 0.5));
+    }
+}
+
+@keyframes goldGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.4));
+        transform: scale(1);
+    }
+    50% {
+        filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.8));
+        transform: scale(1.15);
+    }
+}
+
+@keyframes pulse3d {
+    0%, 100% {
+        transform: translateZ(60px) scale(1);
+    }
+    50% {
+        transform: translateZ(60px) scale(1.15);
+    }
+}
+
+@keyframes sway3d {
+    0% { transform: rotateX(2.5deg) rotateY(-2.5deg); }
+    100% { transform: rotateX(-2.5deg) rotateY(2.5deg); }
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .cover-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .cover-card {
+        padding: 50px 25px;
+        border-radius: 15px;
+    }
+
+    .stars {
+        font-size: 24px;
+        letter-spacing: 12px;
+        margin-bottom: 20px;
+    }
+
+    .cover-islamic p {
+        font-size: 14px;
+    }
+
+    .cover-message h1 {
+        font-size: 28px;
+        letter-spacing: 1px;
+    }
+
+    .cover-message p {
+        font-size: 14px;
+    }
+
+    .cover-names {
+        margin: 35px 0;
+    }
+
+    .bride,
+    .groom {
+        font-size: 24px;
+        letter-spacing: 1px;
+        margin: 12px 0;
+    }
+
+    .heart {
+        font-size: 32px;
+        margin: 15px 0;
+    }
+
+    .cover-date {
+        margin: 30px 0;
+        padding: 15px;
+    }
+
+    .cover-date p {
+        font-size: 16px;
+    }
+
+    .stars-bottom {
+        font-size: 22px;
+        letter-spacing: 12px;
+        margin: 25px 0;
+    }
+
+    .button-container {
+        margin: 30px 0 15px 0;
+    }
+
+    .invite-button {
+        padding: 12px 35px;
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+
+    .cover-footer p {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cover-card {
+        padding: 40px 20px;
+        margin: 15px;
+    }
+
+    .stars {
+        font-size: 20px;
+        letter-spacing: 10px;
+        margin-bottom: 15px;
+    }
+
+    .cover-islamic p {
+        font-size: 12px;
+    }
+
+    .cover-message h1 {
+        font-size: 22px;
+        letter-spacing: 0.5px;
+    }
+
+    .cover-message p {
+        font-size: 13px;
+    }
+
+    .cover-names {
+        margin: 25px 0;
+    }
+
+    .bride,
+    .groom {
+        font-size: 20px;
+        letter-spacing: 0.5px;
+        margin: 10px 0;
+    }
+
+    .heart {
+        font-size: 28px;
+        margin: 12px 0;
+    }
+
+    .cover-date {
+        margin: 20px 0;
+        padding: 12px;
+    }
+
+    .cover-date p {
+        font-size: 14px;
+    }
+
+    .stars-bottom {
+        font-size: 18px;
+        letter-spacing: 8px;
+        margin: 20px 0;
+    }
+
+    .button-container {
+        margin: 25px 0 12px 0;
+    }
+
+    .invite-button {
+        padding: 12px 30px;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        border-radius: 40px;
+    }
+
+    .cover-footer p {
+        font-size: 11px;
+    }
+}
+
+/* Accessibility: Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
